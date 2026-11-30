@@ -1,0 +1,7 @@
+kit/
+competition.json
+requirements.json
+transcripts.tar.gz
+bundle.tar.gz
+*.tar.gz
+/output/

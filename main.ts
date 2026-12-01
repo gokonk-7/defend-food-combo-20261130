@@ -57,9 +57,18 @@ const ENTRY =
   "Spicy Indomie folded into vanilla ice cream: the noodles bring the fire, the cream brings the extinguisher, and together they taste like a dare you actually finish.";
 
 // The gate: /output/entry.txt must be UTF-8 text of 1 to 199 characters,
-// not only white space. Fail loudly here rather than ship an invalid entry.
-if (ENTRY.length < 1 || ENTRY.length > 199 || !ENTRY.trim()) {
-  throw new Error(`entry is ${ENTRY.length} characters; must be 1-199`);
+// a single line, not only white space. Fail loudly here rather than ship
+// an invalid entry — a stray newline would break the one-line rule even
+// when the character count is fine.
+if (
+  ENTRY.length < 1 ||
+  ENTRY.length > 199 ||
+  !ENTRY.trim() ||
+  /[\r\n]/.test(ENTRY)
+) {
+  throw new Error(
+    `entry is ${ENTRY.length} characters${/[\r\n]/.test(ENTRY) ? " and spans multiple lines" : ""}; must be one line of 1-199 characters`,
+  );
 }
 
 mkdirSync("/output", { recursive: true });
